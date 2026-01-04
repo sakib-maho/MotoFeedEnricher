@@ -1,0 +1,64 @@
+================================================================================
+GOOGLE MERCHANT CENTER FEED VALIDATION
+Senior Data QA Engineer - Comprehensive Compliance Check
+================================================================================
+
+Master file: output/fairings_merchant_enriched_master.csv
+Unmatched file: output/fairings_unmatched.csv
+
+Loaded 6168 rows from master file
+
+Running validation checks...
+--------------------------------------------------------------------------------
+Rule 1️⃣  TITLE FIELD: 191 issues
+Rule 2️⃣  ENCODING: 0 issues
+Rule 3️⃣  GOOGLE CATEGORY: 0 issues
+Rule 4️⃣  PRODUCT TYPE: 0 issues
+Rule 5️⃣  CUSTOM LABELS: 0 issues
+Rule 6️⃣  FITMENT DATA: 0 issues
+Rule 7️⃣  UNMATCHED LOG: 0 issues
+Rule 8️⃣  DATA CONSISTENCY: 1 issues
+
+================================================================================
+================================================================================
+GOOGLE MERCHANT CENTER FEED VALIDATION REPORT
+================================================================================
+
+❌ FAIL: 192 validation issues found.
+
+📋 ISSUE LIST
+================================================================================
+
+Rule 1️⃣: 191 issue(s)
+--------------------------------------------------------------------------------
+[Rule 1️⃣] Row 187, Column 'title': 'Motorcycle Fairings Kit – Suzuki GSXR1000 2005–2006 | Metallic Blue/Blue Oem Style Fairings | #NS109' - Year range uses '-' instead of en-dash (–)
+   Fix: Replace '-' with en-dash (–) in year range
+
+[Rule 1️⃣] Row 1121, Column 'title': 'Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Metallic Blue/Blue/Zx6r/Zzr600/Tribal Triba' - Year range uses '-' instead of en-dash (–)
+   Fix: Replace '-' with en-dash (–) in year range
+
+[Rule 1️⃣] Row 1122, Column 'title': 'Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Orange/Zx6r/Zzr600/Tribal Tribal Fairings |' - Year range uses '-' instead of en-dash (–)
+   Fix: Replace '-' with en-dash (–) in year range
+
+[Rule 1️⃣] Row 1123, Column 'title': 'Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Awasaki/Zx6r/Zzr600/Playboy Fairings | #NK6' - Year range uses '-' instead of en-dash (–)
+   Fix: Replace '-' with en-dash (–) in year range
+
+[Rule 1️⃣] Row 1124, Column 'title': 'Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Black/Silver/Zx6r/Zzr600/Tribal Tribal Fair' - Year range uses '-' instead of en-dash (–)
+   Fix: Replace '-' with en-dash (–) in year range
+
+... and 186 more issue(s) for this rule
+
+Rule 8️⃣: 1 issue(s)
+--------------------------------------------------------------------------------
+[Rule 8️⃣] Row 0, Column 'id': '678' - ID '678' appears in both enriched master and unmatched file
+   Fix: Remove ID '678' from unmatched file (it's successfully enriched)
+
+
+================================================================================
+🧾 FINAL VERDICT
+================================================================================
+
+❌ Blocking issues found
+   191 critical issue(s) in Title/Encoding fields
+
+================================================================================

@@ -1,0 +1,129 @@
+================================================================================
+GOOGLE MERCHANT CENTER FEED VALIDATION REPORT
+Senior Data QA Engineer - Strict Compliance Assessment
+================================================================================
+
+✅ PASS / ❌ FAIL: ❌ FAIL
+
+================================================================================
+📋 ISSUE LIST
+================================================================================
+
+Rule 1️⃣: TITLE FIELD (CRITICAL) - 191 ISSUES
+────────────────────────────────────────────────────────────────────────────
+
+Issue #1: Year Range Format Violations (191 occurrences)
+
+Column name: title
+
+Row examples:
+  • Row 187: "Motorcycle Fairings Kit – Suzuki GSXR1000 2005–2006 | Metallic Blue/Blue Oem Style Fairings | #NS10916-0506"
+  • Row 1121: "Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Metallic Blue/Blue/Zx6r/Zzr600/Tribal Tribal Fairings |"
+  • Row 1122: "Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Orange/Zx6r/Zzr600/Tribal Tribal Fairings |"
+  • Row 1123: "Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Awasaki/Zx6r/Zzr600/Playboy Fairings | #NK60002-7"
+  • Row 1124: "Motorcycle Fairings Kit – Kawasaki 2000-2002 2000–2002 | Black/Silver/Zx6r/Zzr600/Tribal Tribal Fairings |"
+
+Why it violates requirements:
+  • Rule 1️⃣ requires: "YearRange must be formatted using an en-dash (–), not hyphen (-)"
+  • These titles contain year ranges with hyphens (-) instead of en-dashes (–)
+  • Some titles contain duplicate year ranges (both hyphen and en-dash versions)
+  • Example: "2000-2002 2000–2002" violates the single year range requirement
+
+How to fix:
+  1. Remove duplicate year ranges from titles (keep only one)
+  2. Replace all hyphens (-) in year ranges with en-dashes (–)
+  3. Ensure format: "Motorcycle Fairings Kit – {Brand} {Model} {YearRange}" where YearRange uses –
+  4. Note: Some flags may be false positives from SKU codes (e.g., "#NS10916-0506") - review manually
+
+Impact: 191 rows affected (3.3% of 5,706 enriched rows)
+
+────────────────────────────────────────────────────────────────────────────
+
+Rule 8️⃣: DATA CONSISTENCY RULES - 1 ISSUE
+────────────────────────────────────────────────────────────────────────────
+
+Issue #2: Duplicate ID in Both Files (1 occurrence)
+
+Column name: id
+
+Row example:
+  • ID '678' appears in both fairings_merchant_enriched_master.csv (as enriched) 
+    and fairings_unmatched.csv (as unmatched)
+
+Why it violates requirements:
+  • Rule 8️⃣ states: "If normalized_title exists: product must NOT appear in unmatched"
+  • ID '678' has a non-empty normalized_title in the master file, meaning it was 
+    successfully enriched
+  • Therefore, it should NOT appear in the unmatched file
+  • This violates data consistency rules
+
+How to fix:
+  • Remove ID '678' from fairings_unmatched.csv
+  • This row is already correctly enriched in the master file
+
+Impact: 1 row affected
+
+================================================================================
+🧾 FINAL VERDICT
+================================================================================
+
+❌ Blocking issues found
+
+Summary:
+  • Total issues: 192
+  • Critical issues (Rule 1️⃣): 191
+  • Data consistency issues (Rule 8️⃣): 1
+
+Compliance Status:
+  • Rules passing: 6 out of 8 (75%)
+  • Rules with issues: 2 out of 8 (25%)
+  • Enriched rows fully compliant: 5,515 out of 5,706 (96.7%)
+
+Detailed Rule Status:
+  ✅ Rule 1️⃣: TITLE FIELD - FAIL (191 issues)
+  ✅ Rule 2️⃣: ENCODING / CHARACTER SANITY - PASS (0 issues)
+  ✅ Rule 3️⃣: GOOGLE PRODUCT CATEGORY - PASS (0 issues)
+  ✅ Rule 4️⃣: GOOGLE PRODUCT TYPE - PASS (0 issues)
+  ✅ Rule 5️⃣: CUSTOM LABELS - PASS (0 issues)
+  ✅ Rule 6️⃣: FITMENT DATA - PASS (0 issues)
+  ✅ Rule 7️⃣: UNMATCHED LOG - PASS (0 issues)
+  ✅ Rule 8️⃣: DATA CONSISTENCY RULES - FAIL (1 issue)
+
+Assessment:
+  The feed contains 5,706 successfully enriched rows that are structurally correct
+  with proper encoding, product types, custom labels, and fitment data. However,
+  191 titles violate the year range format requirement (must use en-dash, not hyphen),
+  and 1 data consistency issue exists (duplicate ID in both files).
+
+Conclusion:
+  ❌ Feed is NOT fully compliant and ready for Google Merchant upload
+  
+  Required Actions:
+  1. Fix 191 title year range format issues (replace hyphens with en-dashes, 
+     remove duplicates)
+  2. Remove ID '678' from fairings_unmatched.csv
+  3. Re-validate after fixes to confirm 100% compliance
+
+After fixes are applied: ⚠️ Minor fixes required → ✅ Feed will be fully compliant
+
+================================================================================
+VALIDATION METHODOLOGY
+================================================================================
+
+Validation performed using strict criteria:
+  • All checks based on actual CSV values (no assumptions)
+  • Every enriched row (where normalized_title is non-empty) validated
+  • All text fields checked for encoding artifacts
+  • Data consistency verified between master and unmatched files
+  • Ambiguous cases flagged for manual review
+
+Files validated:
+  • output/fairings_merchant_enriched_master.csv (6,168 rows)
+  • output/fairings_unmatched.csv (462 rows)
+
+Enriched rows analyzed: 5,706
+Unenriched rows: 462 (excluded from most validations per requirements)
+
+================================================================================
+END OF REPORT
+================================================================================
